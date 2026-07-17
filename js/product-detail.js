@@ -204,7 +204,7 @@ async function loadRelated(slug) {
             <span class="price-current">${formatPrice(p.price)}</span>
             ${p.compare_price ? `<span class="price-compare">${formatPrice(p.compare_price)}</span>` : ''}
           </div>
-          <a href="/product.html?slug=${p.slug}" class="btn-add-cart" style="text-align:center;display:flex;justify-content:center;">View Product</a>
+          <a href="./product.html?slug=${p.slug}" class="btn-add-cart" style="text-align:center;display:flex;justify-content:center;">View Product</a>
         </div>
       </article>
     `).join('');

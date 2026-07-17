@@ -151,7 +151,7 @@ function renderCard(product) {
           <button class="btn-add-cart" data-id="${product.id}" aria-label="Add ${product.name} to cart">
             🛒 Add to Cart
           </button>
-          <a href="/product.html?slug=${product.slug}" class="btn-view" aria-label="View ${product.name} details">
+          <a href="./product.html?slug=${product.slug}" class="btn-view" aria-label="View ${product.name} details">
             Details
           </a>
         </div>

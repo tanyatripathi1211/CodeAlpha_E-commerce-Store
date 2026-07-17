@@ -46,7 +46,7 @@ function renderItems(items) {
       <div class="cart-item-info">
         <div class="cart-item-category">${item.category_name}</div>
         <div class="cart-item-name">
-          <a href="/product.html?slug=${item.slug}" style="color:inherit">${item.name}</a>
+          <a href="./product.html?slug=${item.slug}" style="color:inherit">${item.name}</a>
         </div>
         <div class="cart-item-price">${formatPrice(item.price)} each</div>
       </div>
