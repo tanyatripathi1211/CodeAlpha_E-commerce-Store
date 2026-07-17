@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Audio",
+    "slug": "audio",
+    "description": "Premium headphones, speakers, and audio gear",
+    "icon": "\ud83c\udfa7",
+    "created_at": "2025-01-01T00:00:00Z",
+    "id": 1
+  },
+  {
+    "name": "Computers",
+    "slug": "computers",
+    "description": "Laptops, desktops, and accessories",
+    "icon": "\ud83d\udcbb",
+    "created_at": "2025-01-01T00:00:00Z",
+    "id": 2
+  },
+  {
+    "name": "Wearables",
+    "slug": "wearables",
+    "description": "Smartwatches and fitness trackers",
+    "icon": "\u231a",
+    "created_at": "2025-01-01T00:00:00Z",
+    "id": 3
+  },
+  {
+    "name": "Cameras",
+    "slug": "cameras",
+    "description": "Digital cameras and photography equipment",
+    "icon": "\ud83d\udcf7",
+    "created_at": "2025-01-01T00:00:00Z",
+    "id": 4
+  },
+  {
+    "name": "Peripherals",
+    "slug": "peripherals",
+    "description": "Keyboards, mice, and computer peripherals",
+    "icon": "\u2328\ufe0f",
+    "created_at": "2025-01-01T00:00:00Z",
+    "id": 5
+  }
+]
