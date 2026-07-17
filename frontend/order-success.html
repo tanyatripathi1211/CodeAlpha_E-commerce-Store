@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmed — Tripathi Store</title>
+  <meta name="description" content="Your Tripathi order has been placed successfully." />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+<!-- ═══════════════════ NAVBAR ═══════════════════ -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <a href="/" class="nav-logo">Tripathi<span>Store</span></a>
+    <div style="flex:1;text-align:center;font-size:.85rem;color:var(--text-muted)">
+      Order Confirmation
+    </div>
+    <a href="/" class="nav-btn">Continue Shopping</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════ MAIN ═══════════════════ -->
+<main>
+  <!-- Loading -->
+  <div id="loading-state" class="container" style="padding:80px 0;text-align:center">
+    <div class="spinner" aria-label="Loading order details"></div>
+  </div>
+
+  <!-- Error -->
+  <div id="error-state" class="container hidden">
+    <div class="empty-state">
+      <div class="empty-icon">⚠️</div>
+      <h2 class="empty-title">Order not found</h2>
+      <p class="empty-text">We couldn't find your order details.</p>
+      <a href="/" class="btn btn-primary">Return to Store</a>
+    </div>
+  </div>
+
+  <!-- Success -->
+  <div id="success-state" class="success-container hidden" aria-live="polite">
+    <div class="success-icon" role="img" aria-label="Success checkmark">✓</div>
+    <h1 style="margin-bottom:12px;">Order Placed Successfully!</h1>
+    <p style="font-size:1.05rem;max-width:480px;margin:0 auto 8px;">
+      Thank you for your purchase. We've received your order and will process it shortly.
+    </p>
+    <p style="color:var(--text-muted);font-size:.875rem;margin-bottom:0;">
+      A confirmation email will be sent to <strong id="order-email"></strong>
+    </p>
+
+    <!-- Order Card -->
+    <div class="order-card" id="order-card">
+      <div class="order-card-header">
+        <div>
+          <div class="order-number-label">Order Number</div>
+          <div class="order-number-value" id="order-number"></div>
+        </div>
+        <span class="status-badge status-pending" id="order-status">Pending</span>
+      </div>
+
+      <!-- Order items -->
+      <div id="order-items" style="margin-bottom:20px;"></div>
+
+      <!-- Order totals -->
+      <div style="border-top:1px solid var(--border);padding-top:16px;">
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <span id="order-subtotal"></span>
+        </div>
+        <div class="summary-line">
+          <span>Shipping</span>
+          <span id="order-shipping"></span>
+        </div>
+        <div class="summary-line">
+          <span>Tax</span>
+          <span id="order-tax"></span>
+        </div>
+        <div class="summary-line total">
+          <span>Total Paid</span>
+          <span id="order-total"></span>
+        </div>
+      </div>
+
+      <!-- Shipping to -->
+      <div style="margin-top:20px;padding:16px;background:var(--bg-surface);border-radius:var(--radius);">
+        <div style="font-size:.8rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">
+          Shipping To
+        </div>
+        <div id="shipping-address" style="font-size:.9rem;line-height:1.6;"></div>
+      </div>
+    </div>
+
+    <!-- What's next -->
+    <div style="background:var(--bg-white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;margin-top:24px;text-align:left;">
+      <h2 style="font-size:1rem;margin-bottom:20px;">What happens next?</h2>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;gap:16px;align-items:flex-start;">
+          <span style="width:36px;height:36px;background:var(--accent-blue-light);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--accent-blue);font-weight:700;font-size:.85rem;">1</span>
+          <div>
+            <div style="font-weight:600;margin-bottom:2px;">Order Confirmed</div>
+            <p style="font-size:.85rem;margin:0;">We've received your order and will begin processing it within 1 hour.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;align-items:flex-start;">
+          <span style="width:36px;height:36px;background:var(--bg-surface);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:700;font-size:.85rem;color:var(--text-muted);">2</span>
+          <div>
+            <div style="font-weight:600;margin-bottom:2px;color:var(--text-muted);">Shipped</div>
+            <p style="font-size:.85rem;margin:0;color:var(--text-muted);">Your items will be packed and shipped within 1–2 business days.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;align-items:flex-start;">
+          <span style="width:36px;height:36px;background:var(--bg-surface);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:700;font-size:.85rem;color:var(--text-muted);">3</span>
+          <div>
+            <div style="font-weight:600;margin-bottom:2px;color:var(--text-muted);">Delivered</div>
+            <p style="font-size:.85rem;margin:0;color:var(--text-muted);">Estimated delivery in 3–5 business days.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:16px;justify-content:center;margin-top:32px;flex-wrap:wrap;">
+      <a href="/" class="btn btn-primary btn-lg" id="continue-shopping-btn">Continue Shopping</a>
+      <button class="btn btn-ghost btn-lg" onclick="window.print()" id="print-btn">🖨 Print Receipt</button>
+    </div>
+  </div>
+</main>
+
+<script type="module" src="/js/order-success.js"></script>
+</body>
+</html>

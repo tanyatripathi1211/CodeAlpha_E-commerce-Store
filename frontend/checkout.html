@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — Tripathi India</title>
+  <meta name="description" content="Securely complete your purchase at Tripathi India. UPI, Cards, Net Banking, and Cash on Delivery available." />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+<div id="scroll-progress" aria-hidden="true"></div>
+
+<!-- ═══════════════════ NAVBAR ═══════════════════ -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <a href="/" class="nav-logo">Tripathi<span>Store</span> <small style="font-size:.6rem;opacity:.6">India</small></a>
+    <div style="flex:1;text-align:center;font-size:.85rem;color:var(--text-muted)">
+      🔒 Secure Checkout
+    </div>
+    <a href="/cart.html" class="nav-btn" style="font-size:.85rem;gap:6px;padding:8px 14px;color:var(--text-secondary)">
+      ← Back to Cart
+    </a>
+  </div>
+</nav>
+
+<!-- ═══════════════════ PAGE HEADER ═══════════════════ -->
+<div class="page-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-sep">›</span>
+      <a href="/cart.html">Cart</a>
+      <span class="breadcrumb-sep">›</span>
+      <span style="color:var(--text-primary)">Checkout</span>
+    </nav>
+    <h1>Checkout</h1>
+  </div>
+</div>
+
+<!-- ═══════════════════ MAIN ═══════════════════ -->
+<main class="section">
+  <div class="container">
+
+    <!-- Empty cart redirect -->
+    <div id="empty-redirect" class="empty-state hidden">
+      <div class="empty-icon">🛒</div>
+      <h2 class="empty-title">Your cart is empty</h2>
+      <p class="empty-text">Add some products before checking out.</p>
+      <a href="/" class="btn btn-primary">Browse Products</a>
+    </div>
+
+    <div id="checkout-content" class="checkout-grid hidden">
+
+      <!-- Left: Form -->
+      <div>
+        <!-- Contact Info -->
+        <div class="checkout-card">
+          <h2 class="checkout-card-title">
+            <span class="step-number">1</span>
+            Contact Information
+          </h2>
+          <form id="checkout-form" novalidate aria-label="Checkout form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="first-name" class="form-label">First Name <span>*</span></label>
+                <input type="text" id="first-name" name="first_name" class="form-control" placeholder="Rahul" autocomplete="given-name" required />
+                <p class="form-error" id="err-first-name">Please enter your first name.</p>
+              </div>
+              <div class="form-group">
+                <label for="last-name" class="form-label">Last Name <span>*</span></label>
+                <input type="text" id="last-name" name="last_name" class="form-control" placeholder="Sharma" autocomplete="family-name" required />
+                <p class="form-error" id="err-last-name">Please enter your last name.</p>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="email" class="form-label">Email <span>*</span></label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="rahul@example.com" autocomplete="email" required />
+                <p class="form-error" id="err-email">Please enter a valid email address.</p>
+              </div>
+              <div class="form-group">
+                <label for="phone" class="form-label">Mobile Number <span>*</span></label>
+                <div style="display:flex;gap:8px;align-items:stretch;">
+                  <div class="form-control" style="width:60px;display:flex;align-items:center;justify-content:center;font-size:.875rem;flex-shrink:0;color:var(--text-muted)">+91</div>
+                  <input type="tel" id="phone" name="phone" class="form-control" placeholder="9876543210" autocomplete="tel" maxlength="10" required style="flex:1" />
+                </div>
+                <p class="form-error" id="err-phone">Please enter a valid 10-digit Indian mobile number.</p>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Shipping Address -->
+        <div class="checkout-card">
+          <h2 class="checkout-card-title">
+            <span class="step-number">2</span>
+            Delivery Address
+          </h2>
+          <div class="form-group">
+            <label for="address" class="form-label">Flat / House No., Street, Area <span>*</span></label>
+            <input type="text" id="address" class="form-control" placeholder="42, MG Road, Indiranagar" autocomplete="street-address" required />
+            <p class="form-error" id="err-address">Please enter your street address.</p>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="city" class="form-label">City / District <span>*</span></label>
+              <input type="text" id="city" class="form-control" placeholder="Bengaluru" autocomplete="address-level2" required />
+              <p class="form-error" id="err-city">Please enter your city.</p>
+            </div>
+            <div class="form-group">
+              <label for="state" class="form-label">State <span>*</span></label>
+              <select id="state" class="form-control" autocomplete="address-level1" required>
+                <option value="">— Select State —</option>
+                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                <option value="Assam">Assam</option>
+                <option value="Bihar">Bihar</option>
+                <option value="Chhattisgarh">Chhattisgarh</option>
+                <option value="Goa">Goa</option>
+                <option value="Gujarat">Gujarat</option>
+                <option value="Haryana">Haryana</option>
+                <option value="Himachal Pradesh">Himachal Pradesh</option>
+                <option value="Jharkhand">Jharkhand</option>
+                <option value="Karnataka">Karnataka</option>
+                <option value="Kerala">Kerala</option>
+                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Manipur">Manipur</option>
+                <option value="Meghalaya">Meghalaya</option>
+                <option value="Mizoram">Mizoram</option>
+                <option value="Nagaland">Nagaland</option>
+                <option value="Odisha">Odisha</option>
+                <option value="Punjab">Punjab</option>
+                <option value="Rajasthan">Rajasthan</option>
+                <option value="Sikkim">Sikkim</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+                <option value="Telangana">Telangana</option>
+                <option value="Tripura">Tripura</option>
+                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                <option value="Uttarakhand">Uttarakhand</option>
+                <option value="West Bengal">West Bengal</option>
+                <option value="Delhi">Delhi (NCT)</option>
+                <option value="Chandigarh">Chandigarh (UT)</option>
+                <option value="Puducherry">Puducherry (UT)</option>
+                <option value="Jammu & Kashmir">Jammu & Kashmir (UT)</option>
+                <option value="Ladakh">Ladakh (UT)</option>
+              </select>
+              <p class="form-error" id="err-state">Please select your state.</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="zip" class="form-label">PIN Code <span>*</span></label>
+              <input type="text" id="zip" class="form-control" placeholder="560038" autocomplete="postal-code" maxlength="6" required />
+              <p class="form-error" id="err-zip">Please enter a valid 6-digit PIN code.</p>
+            </div>
+            <div class="form-group">
+              <label for="country" class="form-label">Country</label>
+              <select id="country" class="form-control" autocomplete="country">
+                <option value="India" selected>🇮🇳 India</option>
+                <option value="United States">United States</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="Canada">Canada</option>
+                <option value="Australia">Australia</option>
+                <option value="Singapore">Singapore</option>
+                <option value="UAE">UAE</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Notes -->
+        <div class="checkout-card">
+          <h2 class="checkout-card-title">
+            <span class="step-number">3</span>
+            Order Notes <span style="font-size:.8rem;font-weight:400;color:var(--text-muted)">(optional)</span>
+          </h2>
+          <div class="form-group">
+            <label for="notes" class="form-label">Special instructions</label>
+            <textarea id="notes" class="form-control" rows="3" placeholder="Leave at gate, preferred delivery time, gift message, etc."></textarea>
+          </div>
+        </div>
+
+        <!-- Payment -->
+        <div class="checkout-card">
+          <h2 class="checkout-card-title">
+            <span class="step-number">4</span>
+            Payment Method
+          </h2>
+          <div style="background:var(--accent-blue-light);border:1px solid rgba(0,102,204,.2);border-radius:var(--radius);padding:14px 18px;display:flex;gap:12px;align-items:center;margin-bottom:20px;">
+            <span style="font-size:1.2rem">🔒</span>
+            <div>
+              <div style="font-weight:600;font-size:.875rem;color:var(--accent-blue)">Demo Checkout — No Real Payment</div>
+              <div style="font-size:.78rem;color:var(--text-muted)">All popular Indian payment methods supported: UPI · Cards · Net Banking · COD</div>
+            </div>
+          </div>
+
+          <!-- Payment Options -->
+          <div>
+            <label class="cod-option selected" id="pay-upi-lbl" for="pay-upi">
+              <input type="radio" name="payment" id="pay-upi" value="upi" checked />
+              <span style="font-size:1.4rem">📱</span>
+              <div>
+                <div style="font-weight:600;font-size:.875rem">UPI / QR Code</div>
+                <div style="font-size:.78rem;color:var(--text-muted)">GPay, PhonePe, Paytm, BHIM</div>
+              </div>
+              <span class="upi-badge" style="margin-left:auto">Instant</span>
+            </label>
+
+            <label class="cod-option" id="pay-card-lbl" for="pay-card">
+              <input type="radio" name="payment" id="pay-card" value="card" />
+              <span style="font-size:1.4rem">💳</span>
+              <div>
+                <div style="font-weight:600;font-size:.875rem">Credit / Debit Card</div>
+                <div style="font-size:.78rem;color:var(--text-muted)">Visa, Mastercard, RuPay, Amex</div>
+              </div>
+            </label>
+
+            <label class="cod-option" id="pay-cod-lbl" for="pay-cod">
+              <input type="radio" name="payment" id="pay-cod" value="cod" />
+              <span style="font-size:1.4rem">💵</span>
+              <div>
+                <div style="font-weight:600;font-size:.875rem">Cash on Delivery</div>
+                <div style="font-size:.78rem;color:var(--text-muted)">Pay when your order arrives. ₹39 COD fee applies.</div>
+              </div>
+            </label>
+          </div>
+
+          <!-- Card details (shown only when card selected) -->
+          <div id="card-details" class="hidden" style="margin-top:20px;">
+            <div class="form-grid">
+              <div class="form-group" style="grid-column:1/-1">
+                <label for="card-number" class="form-label">Card Number</label>
+                <input type="text" id="card-number" class="form-control" placeholder="4242 4242 4242 4242" maxlength="19" />
+              </div>
+              <div class="form-group">
+                <label for="card-expiry" class="form-label">Expiry</label>
+                <input type="text" id="card-expiry" class="form-control" placeholder="MM / YY" maxlength="7" />
+              </div>
+              <div class="form-group">
+                <label for="card-cvv" class="form-label">CVV</label>
+                <input type="text" id="card-cvv" class="form-control" placeholder="123" maxlength="4" />
+              </div>
+            </div>
+          </div>
+
+          <!-- UPI ID (shown when UPI selected) -->
+          <div id="upi-details" style="margin-top:20px;">
+            <div class="form-group">
+              <label for="upi-id" class="form-label">UPI ID</label>
+              <input type="text" id="upi-id" class="form-control" placeholder="yourname@gpay or 9876543210@paytm" />
+              <p style="font-size:.78rem;color:var(--text-muted);margin-top:4px;">We'll send you a payment request on your UPI app.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Summary -->
+      <div>
+        <div class="order-summary" style="position:sticky;top:calc(var(--nav-height) + 20px)">
+          <h2 class="summary-title">Order Summary</h2>
+          <div id="order-items-preview" style="margin-bottom:20px;max-height:300px;overflow-y:auto;">
+            <!-- Rendered by JS -->
+          </div>
+          <hr class="summary-divider" />
+          <div class="summary-line">
+            <span>Subtotal (excl. GST)</span>
+            <span id="co-subtotal">₹0</span>
+          </div>
+          <div class="summary-line">
+            <span>Delivery</span>
+            <span id="co-shipping">—</span>
+          </div>
+          <div class="summary-line">
+            <span>GST (18%)</span>
+            <span id="co-tax">₹0</span>
+          </div>
+          <div class="summary-line total">
+            <span>Total</span>
+            <span id="co-total">₹0</span>
+          </div>
+          <p style="font-size:.72rem;color:var(--text-muted);text-align:right;margin-top:4px;">Incl. of all taxes. GST invoice included.</p>
+
+          <button
+            type="button"
+            id="place-order-btn"
+            class="btn btn-primary btn-full btn-lg"
+            style="margin-top:20px"
+            aria-label="Place order"
+          >
+            🔒 Place Order
+          </button>
+
+          <div id="order-loading" class="hidden" style="text-align:center;padding:20px;">
+            <div class="spinner" style="width:28px;height:28px;margin:0 auto 8px;"></div>
+            <p style="font-size:.85rem;color:var(--text-muted)">Processing your order…</p>
+          </div>
+
+          <p style="font-size:.75rem;color:var(--text-muted);text-align:center;margin-top:14px;">
+            By ordering, you agree to our <a href="#" style="color:var(--accent-blue)">Terms of Service</a> &amp;
+            <a href="#" style="color:var(--accent-blue)">Privacy Policy</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="toast-container" id="toast-container" aria-live="assertive"></div>
+
+<script type="module" src="/js/checkout.js"></script>
+<script type="module" src="/js/effects.js"></script>
+</body>
+</html>
